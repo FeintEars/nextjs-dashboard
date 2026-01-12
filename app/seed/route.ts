@@ -14,6 +14,7 @@ async function seedUsers() {
       password TEXT NOT NULL
     );
   `;
+  await sql`DELETE FROM users WHERE TRUE;`;
 
   const insertedUsers = await Promise.all(
     users.map(async (user) => {
@@ -31,7 +32,6 @@ async function seedUsers() {
 
 async function seedInvoices() {
   await sql`CREATE EXTENSION IF NOT EXISTS "uuid-ossp"`;
-
   await sql`
     CREATE TABLE IF NOT EXISTS invoices (
       id UUID DEFAULT uuid_generate_v4() PRIMARY KEY,
@@ -41,6 +41,7 @@ async function seedInvoices() {
       date DATE NOT NULL
     );
   `;
+  await sql`DELETE FROM invoices WHERE TRUE;`;
 
   const insertedInvoices = await Promise.all(
     invoices.map(
@@ -57,7 +58,6 @@ async function seedInvoices() {
 
 async function seedCustomers() {
   await sql`CREATE EXTENSION IF NOT EXISTS "uuid-ossp"`;
-
   await sql`
     CREATE TABLE IF NOT EXISTS customers (
       id UUID DEFAULT uuid_generate_v4() PRIMARY KEY,
@@ -66,6 +66,7 @@ async function seedCustomers() {
       image_url VARCHAR(255) NOT NULL
     );
   `;
+  await sql`DELETE FROM customers WHERE TRUE;`;
 
   const insertedCustomers = await Promise.all(
     customers.map(
@@ -87,6 +88,7 @@ async function seedRevenue() {
       revenue INT NOT NULL
     );
   `;
+  await sql`DELETE FROM revenue WHERE TRUE;`;
 
   const insertedRevenue = await Promise.all(
     revenue.map(
